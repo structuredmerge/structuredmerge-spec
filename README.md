@@ -15,7 +15,7 @@ Project links:
 - Spec summary: <https://structuredmerge.org/spec.html>
 - Conformance model: <https://structuredmerge.org/conformance.html>
 - Shared fixtures: <https://github.com/structuredmerge/structuredmerge-fixtures>
-- Peer implementations: [Go](https://github.com/structuredmerge/structuredmerge-go), [TypeScript](https://github.com/structuredmerge/structuredmerge-typescript), [Rust](https://github.com/structuredmerge/structuredmerge-rust), [Ruby](https://github.com/structuredmerge/structuredmerge-ruby)
+- Peer implementations: [Go](https://github.com/structuredmerge/structuredmerge-go), [TypeScript](https://github.com/structuredmerge/structuredmerge-typescript), [Rust](https://github.com/structuredmerge/structuredmerge), [Ruby](https://github.com/structuredmerge/structuredmerge-ruby)
 
 ## Core documents
 
