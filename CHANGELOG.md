@@ -4,6 +4,8 @@
 
 ### Added
 
+- Specify a key and its value as one child (slice 1065), for parsers with no node for a mapping entry, and that trailing space in a span is not the node's.
+
 - Specify lines the parser gave to no node (slice 1064): they are layout, owned as comment lines are, and a byte order mark is not part of the first child's line.
 
 - Specify children that share a line (slice 1063): they are one text child that holds each child's identity, and the rest of the group keeps its structure.
