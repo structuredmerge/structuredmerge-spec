@@ -55,6 +55,19 @@ The space a parser leaves at the end of a node's span is not the node's. A
 child ends where its last non-space byte does; some parsers end a block where
 the next token begins.
 
+A child group MAY declare a **separator**: the token a grammar puts between
+two members (`,` in JSON). A member of such a group ends where its own text
+does. What follows it on its line, the separator and any comment after it, is
+the member's **tail**. The tail is not part of the member; `Separators` says
+who owns it.
+
+A profile MAY hand a node's group over to the rule of a node it reaches: a
+member whose value is an object is shaped as an object, one whose value is an
+array as an array, and any other is text.
+
+A group with no member is still a group. The line that closes it is apart
+from what opens it, so a member can be added between them.
+
 Facts a profile needs that a backend knows natively travel as roles and
 metadata on the normalized node. A merge implementation MUST NOT read a
 backend's native tree.
@@ -223,6 +236,33 @@ Rust). They are never part of the child below them. They are a keyed child of
 their own, before every ranked child, and its lines are unordered: lines both
 sides add are both kept, and a line both sides change is a conflict.
 
+### Separators
+
+A separator belongs to its group, not to the member it follows. Whether a
+member has one depends on where the member is, not on what it is.
+
+1. A member is the same member with or without a separator after it. The
+   separator takes no part in comparing two members.
+2. In a merged group a separator follows every member that another member
+   follows.
+3. The last member of a merged group has a separator only when the last
+   member of the deciding side has one: ours, or theirs when ours has no
+   member.
+4. The rest of a tail, which is what follows the member on its line apart
+   from the separator, is the tail of the side that changed it, and ours'
+   when both did.
+5. A separator a member needs and does not have is a copy of another
+   member's: one of its group, or else any in ours, then theirs, then the
+   base. A 2-way merge looks in the template first, then in the current
+   file. A merge writes no byte. With no separator to copy the result does
+   not parse, and the text profile decides.
+6. A separated group written on one line is still a group: its members are
+   told apart by their separators, not by their lines. A member's tail runs
+   to the member after it, and the last one's ends with its separator when
+   it has one. A copied separator brings the space that follows it there.
+7. In a group written on several lines, children that share a line are one
+   text child and have no tail. Their separators are part of their text.
+
 ## Conflicts
 
 A conflict belongs to the node where the walk decided it. The rest of the file
@@ -236,6 +276,14 @@ is merged. A conflict report names:
 A conflict is never smaller than a line. Tokens still merge inside a line when
 they can; a line whose tokens conflict is itself the conflict, reported in the
 child group the line belongs to.
+
+A conflict that ends where a member of a separated group ends holds the
+member's tail too, in the merged text and in every revision's side.
+
+A conflict among the members of a group written on one line is the whole
+node that holds the group, and so on outward until the conflict is no smaller
+than a line. Without a base such a group is merged member by member: adding a
+whole member does not mix a line from two sides.
 
 A keyed child that both sides add is one child, wherever each side put it. It
 stays where ours has it and the walk applies there with an empty base.
