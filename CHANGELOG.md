@@ -4,6 +4,8 @@
 
 ### Added
 
+- Specify the line a node opens with (slice 1067): a profile may name kinds of children that are part of that line and not members of the group, for a grammar that gives a container no body node (a TOML table).
+
 - Specify separators (slice 1066): the token between two members of a group belongs to the group, a member is the same member with or without one, the merged group has one between every two members, and a group with no member can be added to.
 
 - Specify a key and its value as one child (slice 1065), for parsers with no node for a mapping entry, and that trailing space in a span is not the node's.
