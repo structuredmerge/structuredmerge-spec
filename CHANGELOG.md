@@ -4,6 +4,8 @@
 
 ### Added
 
+- Specify how an operation reports the recursive walk and how a scoped conflict is reviewed (slice 1057): conflicts name what each revision holds as exact byte ranges, a conflict is never smaller than a line, the review is the merged text with one marker block per conflict in place, and no second engine or family guard decides a result of the walk.
+
 - Define the recursive merge contract: one walk for two-way and three-way merges over the TreeHaver normalized tree and a declarative merge profile, with text (lines, then tokens) as the floor, occurrence pairing for repeated identities, declared child-group order, scoped conflicts and a never-worse-than-text gate (slice 1056); no runtime support claimed.
 
 - Document optional embedded CLI build identity and distinguish build-environment declarations from trusted provenance and runtime availability.

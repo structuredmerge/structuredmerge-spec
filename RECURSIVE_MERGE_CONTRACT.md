@@ -118,8 +118,67 @@ added, moved or removed takes what it owns with it.
 ## Conflicts
 
 A conflict belongs to the node where the walk decided it. The rest of the file
-is merged. A conflict report names the node, the child group it was found in,
-and the kind: `edit_edit`, `delete_edit`, `insert_insert`.
+is merged. A conflict report names:
+
+- the path of the nearest keyed ancestors and the child group it was found in;
+- the kind: `edit_edit`, `delete_edit`, `insert_insert`;
+- what each revision holds there, as exact byte ranges of that revision's
+  text. A revision that holds nothing there is reported absent, with no range.
+
+A conflict is never smaller than a line. Tokens still merge inside a line when
+they can; a line whose tokens conflict is itself the conflict, reported in the
+child group the line belongs to.
+
+A keyed child that both sides add is one child, wherever each side put it. It
+stays where ours has it and the walk applies there with an empty base.
+
+When both sides add different children to one run of an `ordered` group, the
+additions of both sides are the conflict. Neither side's additions are placed
+outside it.
+
+## The conflict review
+
+A result with conflicts has no merged output. It has a **review**: the merged
+text with each conflict shown in place as one block.
+
+```text
+<<<<<<< ours
+(what ours holds)
+||||||| base
+(what base holds)
+=======
+(what theirs holds)
+>>>>>>> theirs
+```
+
+- Everything outside the blocks is merged. A review is not ours with markers
+  added; an edit that did not conflict appears once, applied.
+- A block stands where the walk decided the conflict, also when ours holds
+  nothing there. `CONFLICT_REVIEW_PLACEMENT.md` covers reviews of results
+  whose ours side is otherwise unmerged; its end-of-file placement for an
+  absent ours does not apply here.
+- An absent side is two adjacent markers.
+- Each marker is on its own line. A side that does not end in a newline gets
+  one before the next marker; source bytes are otherwise copied unchanged.
+- The report gives each block's byte range in the review.
+
+A review is an artifact for a person or a tool to resolve. It never parses as
+a successful result and is never written as one.
+
+## Reporting an operation
+
+An operation that runs the walk reports from the walk alone:
+
+- **clean**: the output, the byte evidence of `Accepting a result`, a fresh
+  parse of the output, and the walk's decisions;
+- **conflict**: one conflict record per conflict of the walk, in the portable
+  conflict envelope, with exact localization (`whole document` only for the
+  whole-file conflict of the gate below), and the review;
+- whether the gate below replaced the structured result, and why.
+
+No second engine runs before or after the walk, and a family adds no guard of
+its own that turns a result of the walk into a conflict. A family may refuse
+an input that is not a source file of its language.
 
 ## Accepting a result
 
@@ -128,8 +187,8 @@ An implementation accepts a clean result only when:
 1. every output byte is copied from one input revision, and the evidence says
    which;
 2. the output parses with the parser that read the inputs;
-3. the output's children, by identity and occurrence, are the ones the walk
-   kept.
+3. the output holds no keyed child, by identity and occurrence, that neither
+   merged side has. A merge that repeats or invents a keyed child fails this.
 
 ## Never worse than the text profile
 
@@ -161,5 +220,5 @@ scope or acceptance.
   whitespace-separated words; a profile may need lexical tokens.
 - Move and rename detection across child groups. The existing rename and move
   slices remain an explicit capability and are not changed here.
-- Rendering of scoped conflict markers. `CONFLICT_REVIEW_PLACEMENT.md` governs
-  placement; marker text for nested scopes is not yet specified.
+- Marker labels and marker width are fixed (`ours`, `base`, `theirs`, seven
+  characters). Caller-chosen labels and widths are not specified.
