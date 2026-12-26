@@ -204,6 +204,11 @@ child. A comment separated from the child below by a blank line belongs to no
 child: it is text between children. A comment that begins on a child's last
 line is the child's to its end, however many lines it runs.
 
+A parser need not report comments. A line between children on which no node
+of the tree begins or ends is a line the parser gave to no node: it is layout,
+and is owned as a comment line is. A byte order mark begins the file; it is
+not part of the first child's line.
+
 A profile may name the comments that document their container (`//!` in
 Rust). They are never part of the child below them. They are a keyed child of
 their own, before every ranked child, and its lines are unordered: lines both
