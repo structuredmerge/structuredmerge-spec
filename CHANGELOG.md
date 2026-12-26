@@ -4,6 +4,9 @@
 
 ### Added
 
+- Specify written separators (slice 1068): with no separator to copy, a merge writes the one the member's group declares, the only byte a merge writes, and records it as written.
+- Specify the choice for concurrent additions (slice 1069): two different additions at one place of an ordered group conflict by default, or are both kept, ours first, when the caller asks.
+- Specify refused dialects (slice 1070): an input its parser accepts and its profile refuses is merged as text with a warning in a 3-way merge.
 - Specify the line a node opens with (slice 1067): a profile may name kinds of children that are part of that line and not members of the group, for a grammar that gives a container no body node (a TOML table).
 
 - Specify separators (slice 1066): the token between two members of a group belongs to the group, a member is the same member with or without one, the merged group has one between every two members, and a group with no member can be added to.

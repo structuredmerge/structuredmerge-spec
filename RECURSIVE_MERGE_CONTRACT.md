@@ -127,8 +127,13 @@ For a child that is not in every revision:
 
 - In an `ordered` group, an added child sits between the matched neighbours it
   had in its own revision. When both sides add different children between the
-  same two neighbours, their order cannot be proven: an insert/insert
-  conflict.
+  same two neighbours, their order cannot be proven. What they become is the
+  caller's choice, per operation:
+  - `conflict` (the default): an insert/insert conflict;
+  - `keep_both`: both are kept, ours first.
+  The choice applies to the groups a profile declares. The lines of a text
+  and the tokens of a line always conflict. A value the engine does not know
+  is an unsupported policy, not a merge.
 - In an `unordered` group, both additions are kept. The profile's order policy
   places them.
 - A `policy_ordered` group applies its named policy.
@@ -260,8 +265,9 @@ member has one depends on where the member is, not on what it is.
 5. A separator a member needs and does not have is a copy of another
    member's: one of its group, or else any in ours, then theirs, then the
    base. A 2-way merge looks in the template first, then in the current
-   file. A merge writes no byte. With no separator to copy the result does
-   not parse, and the text profile decides.
+   file. With no separator to copy, the merge writes the one the member's
+   group declares. This is the only byte a merge writes: adding a member to
+   a group is adding a node to a tree, and the separator comes with it.
 6. A separated group written on one line is still a group: its members are
    told apart by their separators, not by their lines. A member's tail runs
    to the member after it, and the last one's ends with its separator when
@@ -359,6 +365,11 @@ node, and the operation reports:
 A parser rejecting a file is not proof the file is wrong. Parsers lag their
 languages, and a text merge tool accepts every such file.
 
+An input its parser accepts and its profile refuses is treated the same way
+in a 3-way merge: a comment in strict JSON, or JSON5 syntax in JSONC. The
+warning carries the profile's own code for the refusal. A 2-way merge of
+either kind of input stops with an error.
+
 ## Accepting a result
 
 An implementation accepts a clean result only when:
@@ -387,6 +398,11 @@ Every decision records the path of the nearest keyed owner, the child group,
 the child, and the rule applied. The shared examples list these under
 `decisions`. Addressing of content-identified children below the nearest keyed
 owner is not yet fixed by this contract.
+
+A separator the merge wrote is recorded as written, not as a copy: its text,
+the revision and place it goes in, and no source range. An output is accepted
+as evidence only when every other byte is a copy of an input byte and every
+written text is a separator the profile declares. A text merge writes none.
 
 ## What a family still owns
 
