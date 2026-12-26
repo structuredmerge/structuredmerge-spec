@@ -255,8 +255,12 @@ member has one depends on where the member is, not on what it is.
    member's: one of its group, or else any in ours or theirs. A merge writes
    no byte. With no separator to copy the result does not parse, and the
    text profile decides.
-6. Children that share a line are one text child and have no tail. Their
-   separators are part of their text.
+6. A separated group written on one line is still a group: its members are
+   told apart by their separators, not by their lines. A member's tail runs
+   to the member after it, and the last one's ends with its separator when
+   it has one. A copied separator brings the space that follows it there.
+7. In a group written on several lines, children that share a line are one
+   text child and have no tail. Their separators are part of their text.
 
 ## Conflicts
 
@@ -274,6 +278,11 @@ child group the line belongs to.
 
 A conflict that ends where a member of a separated group ends holds the
 member's tail too, in the merged text and in every revision's side.
+
+A conflict among the members of a group written on one line is the whole
+node that holds the group, and so on outward until the conflict is no smaller
+than a line. Without a base such a group is merged member by member: adding a
+whole member does not mix a line from two sides.
 
 A keyed child that both sides add is one child, wherever each side put it. It
 stays where ours has it and the walk applies there with an empty base.

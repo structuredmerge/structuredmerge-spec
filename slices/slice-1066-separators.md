@@ -32,8 +32,11 @@ closing line, so the first members two sides add had no place to go.
   group one separator follows every member another member follows. The last
   member has one only when the deciding side's last member does. The rest of
   a tail is the tail of the side that changed it, and ours' when both did.
+- `Separators`: a separated group written on one line is a group too. Its
+  members are told apart by their separators.
 - `Conflicts`: a conflict that ends where a member does holds the member's
-  tail in every revision.
+  tail in every revision. A conflict among members that share one line is
+  the whole node that holds them.
 - `Evidence`: a separator a member lacks is copied from another member, so
   the output stays a partition of input bytes. With none to copy the result
   does not parse and the text profile decides.
@@ -43,7 +46,7 @@ closing line, so the first members two sides add had no place to go.
 - A JSON object is a group of members whose order carries no meaning, keyed
   by name; a JSON array is an ordered group of elements identified by their
   text. Both are descended into at every depth, through the JSON and JSON5
-  grammars. A collection written on one line is text.
+  grammars, whether written on one line or many.
 - Two sides that each add a member below the last one both keep theirs.
 - A JSON5 object that ends with a comma keeps ending with one.
 
@@ -51,6 +54,8 @@ closing line, so the first members two sides add had no place to go.
 
 - A separator that begins a member's line (comma-first). Such a group is
   text.
+- A group written on several lines with several members on some of them.
+  Those members are one text child, as before.
 - An element one side removes next to an element the other side adds, in an
   ordered group of content-identified children. The run is walked as text
   and conflicts, as it does for Git.
