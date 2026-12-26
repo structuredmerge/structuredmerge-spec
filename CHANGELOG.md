@@ -4,6 +4,8 @@
 
 ### Added
 
+- Specify the names a keyed child declares (slice 1062): a merge never brings together two children that declare one name, a template-only child with no sibling above it goes below the destination's opening comment, and a child that begins its revision began a line.
+
 - Specify merging keyed, unordered children by identity, documentation of a container, floating and trailing comments, and the gaps at the ends of a group (slice 1061).
 
 - Specify that the blank lines above a keyed child are a gap merged apart from the child (slice 1060): which side's gap is kept, what happens to the gap of a removed or added child, and when the sibling above holds it.

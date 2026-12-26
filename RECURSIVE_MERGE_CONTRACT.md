@@ -35,6 +35,11 @@ A profile declares, for each child group:
 - **Order.** `ordered`, `unordered`, or `policy_ordered` with a named policy.
   Order is declared. It is never inferred from syntax.
 
+A profile MAY also declare, for a keyed child, the **names it declares** in
+the scope its siblings share: what an import binds, for one. Two siblings
+with different identities MUST NOT declare one name in a merged result unless
+a merged side already does.
+
 Facts a profile needs that a backend knows natively travel as roles and
 metadata on the normalized node. A merge implementation MUST NOT read a
 backend's native tree.
@@ -132,12 +137,17 @@ Pairing and placement without a base:
 - **A template-only child follows the paired template sibling before it**,
   once the destination has reached that sibling and every paired template
   sibling before it. A template-only child before the first paired sibling
-  comes first.
+  comes first, below the unkeyed, unpaired children the destination opens
+  with: a comment that belongs to no child heads the destination's group and
+  stays its head.
+- **A template-only child that declares a name the destination declares**
+  under another identity is not added. The destination's declaration stands.
 - **A line is never mixed from two sides.** A line that differs is the
   preferred side's line, whole.
 - **An added child begins its own line.** When the output so far does not end
   a line and the child began one in its own revision, a line end is copied
-  before it. The copy is an input byte like any other.
+  before it. The copy is an input byte like any other. A child that begins
+  its revision began a line.
 
 With the destination preferred, every destination byte is kept, in order.
 
@@ -283,7 +293,11 @@ An implementation accepts a clean result only when:
    which;
 2. the output parses with the parser that read the inputs;
 3. the output holds no keyed child, by identity and occurrence, that neither
-   merged side has. A merge that repeats or invents a keyed child fails this.
+   merged side has. A merge that repeats or invents a keyed child fails this;
+4. no group of the output has two children with different identities that
+   declare one name, unless a group of a merged side has. Each side importing
+   one name from a different module fails this, and the result is the text
+   profile's.
 
 ## Never worse than the text profile
 
