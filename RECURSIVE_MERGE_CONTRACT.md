@@ -40,6 +40,12 @@ the scope its siblings share: what an import binds, for one. Two siblings
 with different identities MUST NOT declare one name in a merged result unless
 a merged side already does.
 
+**A line is never split between two children.** Children of a group that
+share a line are one text child, from the first of them through the end of the
+last. That child holds the identity of each child on it: it counts, for the
+rule on declared names, as declaring each of those identities. The other
+children of the group keep their shapes.
+
 Facts a profile needs that a backend knows natively travel as roles and
 metadata on the normalized node. A merge implementation MUST NOT read a
 backend's native tree.
