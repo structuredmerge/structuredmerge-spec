@@ -46,6 +46,15 @@ last. That child holds the identity of each child on it: it counts, for the
 rule on declared names, as declaring each of those identities. The other
 children of the group keep their shapes.
 
+Some parsers list a mapping's keys and values as alternating children, each
+on a named edge, with no node for the entry. A profile MAY name the two
+edges. A key and the value that follows it are then one child: it spans both,
+its identity is the key's text, and its shape is the value's.
+
+The space a parser leaves at the end of a node's span is not the node's. A
+child ends where its last non-space byte does; some parsers end a block where
+the next token begins.
+
 Facts a profile needs that a backend knows natively travel as roles and
 metadata on the normalized node. A merge implementation MUST NOT read a
 backend's native tree.
