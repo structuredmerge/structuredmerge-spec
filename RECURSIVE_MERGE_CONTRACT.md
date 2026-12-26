@@ -180,6 +180,23 @@ No second engine runs before or after the walk, and a family adds no guard of
 its own that turns a result of the walk into a conflict. A family may refuse
 an input that is not a source file of its language.
 
+### An input the parser rejects
+
+A parser that rejects an input does not stop the merge. The input has no
+structure to walk, so the three files are merged with each file as one text
+node, and the operation reports:
+
+- a warning, not an error, for each rejected input, naming its role;
+- that the result is a text merge because an input has no structure;
+- a clean output as byte evidence only. No parse of the output is claimed and
+  no structural equivalence. Check 2 of `Accepting a result` does not apply:
+  an input that does not parse cannot be required to merge into text that
+  does;
+- conflicts and the review exactly as for any other walk.
+
+A parser rejecting a file is not proof the file is wrong. Parsers lag their
+languages, and a text merge tool accepts every such file.
+
 ## Accepting a result
 
 An implementation accepts a clean result only when:
