@@ -4,6 +4,7 @@
 
 ### Added
 
+- Specify the gap below a template addition (slice 1071): layout rule 4 holds in a two-way merge, so a child the template adds keeps the blank line that followed it when the destination child below has none.
 - Specify written separators (slice 1068): with no separator to copy, a merge writes the one the member's group declares, the only byte a merge writes, and records it as written.
 - Specify the choice for concurrent additions (slice 1069): two different additions at one place of an ordered group conflict by default, or are both kept, ours first, when the caller asks.
 - Specify refused dialects (slice 1070): an input its parser accepts and its profile refuses is merged as text with a warning in a 3-way merge.
