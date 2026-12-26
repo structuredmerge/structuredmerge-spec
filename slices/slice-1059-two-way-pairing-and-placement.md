@@ -24,6 +24,8 @@ child whenever the destination has children of its own in the same stretch.
    it.
 4. A line is never mixed from two sides.
 5. An added child begins its own line.
+6. A profile may rank the kinds of a group; a ranked template-only child is
+   placed within the ranks of the destination's children.
 
 Rules 1 and 3 are `Ast::Merge::TrailingGroups` of the Ruby implementation,
 without its rule that holds children after the last paired sibling until the
@@ -33,9 +35,9 @@ language that needs more declares an order policy in its profile.
 ## Shared examples
 
 `polyglot/typed-core/go_merge2_import_added.json` (was
-`go_merge2_import_rejected.json`).
+`go_merge2_import_rejected.json`) and `go/slice-112-merge/module-merge.json`.
 
 ## Not in this slice
 
 - A rejected input in a two-way merge (slice 1058 covers three-way only).
-- An order policy a profile declares for a group.
+- Order policies other than a rank per kind.

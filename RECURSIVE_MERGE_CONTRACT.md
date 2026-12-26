@@ -134,6 +134,13 @@ for children after the last paired sibling; it was a stopgap and is not part
 of this contract. Where a language needs more than "after the sibling before
 it", its profile declares an order policy for the group.
 
+**Order of kinds.** A profile MAY rank the kinds of a group: a lower rank
+comes before a higher one, and an unranked kind may sit anywhere. A ranked
+template-only child is moved, as little as possible, to sit after every
+destination child of a lower rank and before every one of a higher rank.
+Destination children are never moved. Go ranks the package clause, then
+imports, then every other declaration.
+
 ## Layout and comments
 
 Blank-line gaps and comments between children are not children. The layout
@@ -263,8 +270,5 @@ scope or acceptance.
   whitespace-separated words; a profile may need lexical tokens.
 - Move and rename detection across child groups. The existing rename and move
   slices remain an explicit capability and are not changed here.
-- A group order policy a profile declares (`policy_ordered`), for a language
-  whose grammar or convention fixes where kinds of children go. No profile
-  needs one yet.
 - Marker labels and marker width are fixed (`ours`, `base`, `theirs`, seven
   characters). Caller-chosen labels and widths are not specified.
