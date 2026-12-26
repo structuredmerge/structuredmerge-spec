@@ -94,6 +94,19 @@ For a child that is not in every revision:
   places them.
 - A `policy_ordered` group applies its named policy.
 
+### Keyed children whose order carries no meaning
+
+When every child of an unordered group is keyed, the group is merged by
+identity: a child that moved is the same child, not one removed and one added.
+
+1. The children every revision holds are cut into stretches each revision
+   keeps together. A stretch has ours' order, or theirs' when ours kept the
+   base's order. Reorders that do not meet are therefore both kept; where
+   they meet, ours' order is kept. Order is never a conflict here.
+2. A child only one side holds follows the sibling before it on that side.
+   Where both sides put a child at one place, ours' comes first.
+3. Each child is then merged on its own: kept, removed, or walked.
+
 ### Without a base
 
 A two-way merge has a `template` and a `destination`. The walk is the same
@@ -164,6 +177,21 @@ change the gap while the other changes the child.
 5. An unkeyed child has no gap of its own: the blank lines above it are part
    of it.
 6. Without a base a gap has no history to merge and stays with its child.
+7. Blank lines that end a group are a gap with no child below it. The group
+   ends with one only when the side that decides the gap after the last child
+   ends its group with one.
+8. A gap separates two children. The first child a group emits has one only
+   where it is the first child of its revision.
+
+A comment directly above a child, with no blank line between, is part of that
+child. A comment separated from the child below by a blank line belongs to no
+child: it is text between children. A comment that begins on a child's last
+line is the child's to its end, however many lines it runs.
+
+A profile may name the comments that document their container (`//!` in
+Rust). They are never part of the child below them. They are a keyed child of
+their own, before every ranked child, and its lines are unordered: lines both
+sides add are both kept, and a line both sides change is a conflict.
 
 ## Conflicts
 
