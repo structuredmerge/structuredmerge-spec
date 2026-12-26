@@ -226,6 +226,10 @@ change the gap while the other changes the child.
 5. An unkeyed child has no gap of its own: the blank lines above it are part
    of it.
 6. Without a base a gap has no history to merge and stays with its child.
+   Rule 4 still holds: a child the template adds keeps the gap that followed
+   it in the template, when the destination child that now follows it has no
+   gap of its own. A destination child that has a gap keeps it, and none is
+   added.
 7. Blank lines that end a group are a gap with no child below it. The group
    ends with one only when the side that decides the gap after the last child
    ends its group with one.
