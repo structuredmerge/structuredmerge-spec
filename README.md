@@ -27,6 +27,8 @@ Project links:
   parser observations, separate from full workflow-provider negotiation.
 - `CLI_DISPATCH_CONTRACT.md` — shared command grammar, selectors, reports,
   process/file safety, external dispatch and the positional benchmark exception.
+- `RECURSIVE_MERGE_CONTRACT.md` — the one recursive walk behind two-way and
+  three-way merges, merge profiles, and the text-profile floor
 - `CONFLICT_REVIEW_PLACEMENT.md` — source-backed marker placement for present and
   absent conflict alternatives, without claiming merged output.
 - `MERGE_RULESET_INFORMATIONAL_DRAFT_02.md` — active informational draft for the merge ruleset vocabulary.
