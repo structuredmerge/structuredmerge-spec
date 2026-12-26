@@ -4,6 +4,8 @@
 
 ### Added
 
+- Specify children that share a line (slice 1063): they are one text child that holds each child's identity, and the rest of the group keeps its structure.
+
 - Specify the names a keyed child declares (slice 1062): a merge never brings together two children that declare one name, a template-only child with no sibling above it goes below the destination's opening comment, and a child that begins its revision began a line.
 
 - Specify merging keyed, unordered children by identity, documentation of a container, floating and trailing comments, and the gaps at the ends of a group (slice 1061).
