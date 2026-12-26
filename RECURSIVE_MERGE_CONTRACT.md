@@ -252,9 +252,10 @@ member has one depends on where the member is, not on what it is.
    from the separator, is the tail of the side that changed it, and ours'
    when both did.
 5. A separator a member needs and does not have is a copy of another
-   member's: one of its group, or else any in ours or theirs. A merge writes
-   no byte. With no separator to copy the result does not parse, and the
-   text profile decides.
+   member's: one of its group, or else any in ours, then theirs, then the
+   base. A 2-way merge looks in the template first, then in the current
+   file. A merge writes no byte. With no separator to copy the result does
+   not parse, and the text profile decides.
 6. A separated group written on one line is still a group: its members are
    told apart by their separators, not by their lines. A member's tail runs
    to the member after it, and the last one's ends with its separator when
