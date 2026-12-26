@@ -4,6 +4,8 @@
 
 ### Added
 
+- Define the recursive merge contract: one walk for two-way and three-way merges over the TreeHaver normalized tree and a declarative merge profile, with text (lines, then tokens) as the floor, occurrence pairing for repeated identities, declared child-group order, scoped conflicts and a never-worse-than-text gate (slice 1056); no runtime support claimed.
+
 - Document optional embedded CLI build identity and distinguish build-environment declarations from trusted provenance and runtime availability.
 
 - Document optional compiled typed-kernel provider declarations in CLI version JSON, distinct from authenticated manifests and runtime availability.
