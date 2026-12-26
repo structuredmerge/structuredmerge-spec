@@ -128,6 +128,12 @@ Pairing and placement without a base:
 
 With the destination preferred, every destination byte is kept, in order.
 
+A template-only child is never held back to the end of the destination's
+children. `Ast::Merge::TrailingGroups` in the Ruby implementation does that
+for children after the last paired sibling; it was a stopgap and is not part
+of this contract. Where a language needs more than "after the sibling before
+it", its profile declares an order policy for the group.
+
 ## Layout and comments
 
 Blank-line gaps and comments between children are not children. The layout
@@ -257,9 +263,8 @@ scope or acceptance.
   whitespace-separated words; a profile may need lexical tokens.
 - Move and rename detection across child groups. The existing rename and move
   slices remain an explicit capability and are not changed here.
-- Whether a template-only child after the last paired sibling should wait
-  for the end of the destination's children. `Ast::Merge::TrailingGroups` in
-  the Ruby implementation does that; this contract places it directly after
-  the sibling. Placing it last puts a Go `import` after declarations.
+- A group order policy a profile declares (`policy_ordered`), for a language
+  whose grammar or convention fixes where kinds of children go. No profile
+  needs one yet.
 - Marker labels and marker width are fixed (`ours`, `base`, `theirs`, seven
   characters). Caller-chosen labels and widths are not specified.

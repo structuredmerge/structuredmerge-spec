@@ -26,7 +26,9 @@ child whenever the destination has children of its own in the same stretch.
 5. An added child begins its own line.
 
 Rules 1 and 3 are `Ast::Merge::TrailingGroups` of the Ruby implementation,
-with one difference recorded under `Open`.
+without its rule that holds children after the last paired sibling until the
+end. That rule was a stopgap (ruled 2026-12-25) and is not carried over. A
+language that needs more declares an order policy in its profile.
 
 ## Shared examples
 
