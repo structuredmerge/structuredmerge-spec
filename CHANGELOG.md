@@ -4,6 +4,8 @@
 
 ### Added
 
+- Specify that the blank lines above a keyed child are a gap merged apart from the child (slice 1060): which side's gap is kept, what happens to the gap of a removed or added child, and when the sibling above holds it.
+
 - Specify pairing and placement in a two-way merge (slice 1059): keyed children pair by identity, a template-only child follows the paired template sibling before it, a line is never mixed from two sides, and an added child begins its own line.
 
 - Specify that an input the parser rejects is merged as text, with a warning naming it and no claim that the output parses (slice 1058); a rejected input no longer fails the merge.

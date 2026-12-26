@@ -148,6 +148,23 @@ ownership rules assign each one to an owner. They apply to every child group
 at every depth, not only to the top level of a file. A child that is kept,
 added, moved or removed takes what it owns with it.
 
+The blank lines directly above a keyed child are a gap. A gap is a unit of its
+own: it is placed above its child and merged apart from it, so one side may
+change the gap while the other changes the child.
+
+1. In a three-way merge the gap above a child is the gap of the side that
+   changed it, and ours' when both did.
+2. A child one side removed takes its gap with it. When the other side
+   changed the child, the gap is inside the conflict.
+3. A gap above a child's leading comment, directly below a keyed sibling, is
+   held by that sibling: when the child is removed, the gap stays below the
+   sibling.
+4. A child one side alone added keeps the gap that followed it, when the
+   child that now follows it brings no gap of its own.
+5. An unkeyed child has no gap of its own: the blank lines above it are part
+   of it.
+6. Without a base a gap has no history to merge and stays with its child.
+
 ## Conflicts
 
 A conflict belongs to the node where the walk decided it. The rest of the file
