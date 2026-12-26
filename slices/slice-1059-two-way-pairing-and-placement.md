@@ -1,0 +1,39 @@
+# Slice 1059 — Two-way pairing and placement
+
+- **Status:** Proposed
+- **Parent contract:** `RECURSIVE_MERGE_CONTRACT.md`
+
+## Problem
+
+Slice 1056 said a two-way merge is the same walk with a preference, and that a
+one-sided child "follows the configured policy". It did not say which children
+are the same child without a base, or where a template-only child goes. An
+implementation that pairs by common subsequence alone drops a template-only
+child whenever the destination has children of its own in the same stretch.
+
+## Contract changes
+
+`RECURSIVE_MERGE_CONTRACT.md`, `Without a base`:
+
+1. Keyed children pair by identity wherever each side has them; the
+   destination's order is kept.
+2. Unkeyed children that differ are paired in order when each side has as
+   many, and are otherwise the preferred side's run.
+3. A template-only child follows the paired template sibling before it, once
+   the destination has reached that sibling and every paired sibling before
+   it.
+4. A line is never mixed from two sides.
+5. An added child begins its own line.
+
+Rules 1 and 3 are `Ast::Merge::TrailingGroups` of the Ruby implementation,
+with one difference recorded under `Open`.
+
+## Shared examples
+
+`polyglot/typed-core/go_merge2_import_added.json` (was
+`go_merge2_import_rejected.json`).
+
+## Not in this slice
+
+- A rejected input in a two-way merge (slice 1058 covers three-way only).
+- An order policy a profile declares for a group.

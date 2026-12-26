@@ -108,6 +108,26 @@ with these changes:
 
 A preference MUST NOT replace a container whose children can be walked.
 
+Pairing and placement without a base:
+
+- **Keyed children pair by identity** wherever each side has them. A keyed
+  child the destination moved is the same child; the destination's order is
+  kept.
+- **Unkeyed children that differ**, between two children both sides hold, are
+  the same children changed when each side has as many, and are paired in
+  order. Otherwise they are the preferred side's run, whole.
+- **A template-only child follows the paired template sibling before it**,
+  once the destination has reached that sibling and every paired template
+  sibling before it. A template-only child before the first paired sibling
+  comes first.
+- **A line is never mixed from two sides.** A line that differs is the
+  preferred side's line, whole.
+- **An added child begins its own line.** When the output so far does not end
+  a line and the child began one in its own revision, a line end is copied
+  before it. The copy is an input byte like any other.
+
+With the destination preferred, every destination byte is kept, in order.
+
 ## Layout and comments
 
 Blank-line gaps and comments between children are not children. The layout
@@ -237,5 +257,9 @@ scope or acceptance.
   whitespace-separated words; a profile may need lexical tokens.
 - Move and rename detection across child groups. The existing rename and move
   slices remain an explicit capability and are not changed here.
+- Whether a template-only child after the last paired sibling should wait
+  for the end of the destination's children. `Ast::Merge::TrailingGroups` in
+  the Ruby implementation does that; this contract places it directly after
+  the sibling. Placing it last puts a Go `import` after declarations.
 - Marker labels and marker width are fixed (`ours`, `base`, `theirs`, seven
   characters). Caller-chosen labels and widths are not specified.
