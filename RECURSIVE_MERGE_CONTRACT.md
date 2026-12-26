@@ -68,6 +68,12 @@ array as an array, and any other is text.
 A group with no member is still a group. The line that closes it is apart
 from what opens it, so a member can be added between them.
 
+A profile MAY name kinds of children that are part of the line a node opens
+with. Such a child is not a member of the node's group: its line is text
+above the members. This is for a grammar that gives a container no body node
+to step to, where the header's own parts are siblings of the members (the key
+in a TOML table header).
+
 Facts a profile needs that a backend knows natively travel as roles and
 metadata on the normalized node. A merge implementation MUST NOT read a
 backend's native tree.
