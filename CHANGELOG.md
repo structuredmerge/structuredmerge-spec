@@ -4,6 +4,8 @@
 
 ### Added
 
+- Specify pairing and placement in a two-way merge (slice 1059): keyed children pair by identity, a template-only child follows the paired template sibling before it, a line is never mixed from two sides, and an added child begins its own line.
+
 - Specify that an input the parser rejects is merged as text, with a warning naming it and no claim that the output parses (slice 1058); a rejected input no longer fails the merge.
 
 - Specify how an operation reports the recursive walk and how a scoped conflict is reviewed (slice 1057): conflicts name what each revision holds as exact byte ranges, a conflict is never smaller than a line, the review is the merged text with one marker block per conflict in place, and no second engine or family guard decides a result of the walk.

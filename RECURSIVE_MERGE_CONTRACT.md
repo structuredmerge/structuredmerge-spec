@@ -108,6 +108,39 @@ with these changes:
 
 A preference MUST NOT replace a container whose children can be walked.
 
+Pairing and placement without a base:
+
+- **Keyed children pair by identity** wherever each side has them. A keyed
+  child the destination moved is the same child; the destination's order is
+  kept.
+- **Unkeyed children that differ**, between two children both sides hold, are
+  the same children changed when each side has as many, and are paired in
+  order. Otherwise they are the preferred side's run, whole.
+- **A template-only child follows the paired template sibling before it**,
+  once the destination has reached that sibling and every paired template
+  sibling before it. A template-only child before the first paired sibling
+  comes first.
+- **A line is never mixed from two sides.** A line that differs is the
+  preferred side's line, whole.
+- **An added child begins its own line.** When the output so far does not end
+  a line and the child began one in its own revision, a line end is copied
+  before it. The copy is an input byte like any other.
+
+With the destination preferred, every destination byte is kept, in order.
+
+A template-only child is never held back to the end of the destination's
+children. `Ast::Merge::TrailingGroups` in the Ruby implementation does that
+for children after the last paired sibling; it was a stopgap and is not part
+of this contract. Where a language needs more than "after the sibling before
+it", its profile declares an order policy for the group.
+
+**Order of kinds.** A profile MAY rank the kinds of a group: a lower rank
+comes before a higher one, and an unranked kind may sit anywhere. A ranked
+template-only child is moved, as little as possible, to sit after every
+destination child of a lower rank and before every one of a higher rank.
+Destination children are never moved. Go ranks the package clause, then
+imports, then every other declaration.
+
 ## Layout and comments
 
 Blank-line gaps and comments between children are not children. The layout
