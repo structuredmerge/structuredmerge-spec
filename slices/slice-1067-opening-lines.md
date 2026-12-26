@@ -26,7 +26,7 @@ all, and every table merged as lines.
   other family's tree changes.
 - A profile ranks a document's pairs above its tables: a pair written below
   a table header would belong to that table. This uses the order policy of
-  slice 1061 and adds nothing to it.
+  slice 1059 and adds nothing to it.
 
 ## Not in this slice
 
