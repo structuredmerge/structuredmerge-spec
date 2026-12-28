@@ -1,5 +1,9 @@
 # Slice 746: JSON Array Element Matching Evaluation
 
+**Superseded** by `RECURSIVE_MERGE_CONTRACT.md`: arrays are walked like any other
+group, and slice 16 names the policy `destination_preferred_array`. The text
+below records the evaluation as it was made.
+
 ## Goal
 
 Evaluate the old `json-merge` array element matching examples against current

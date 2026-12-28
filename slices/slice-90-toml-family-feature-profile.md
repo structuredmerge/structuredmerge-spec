@@ -12,7 +12,7 @@ Define the baseline feature profile for the TOML merge family.
 
 1. the family name is `toml`
 2. supported dialects are exactly `["toml"]`
-3. the baseline array policy is `destination_wins_array`
+3. the baseline array policy is `destination_preferred_array`
 4. no fallback policy is declared in the baseline profile
 
 ### Notes

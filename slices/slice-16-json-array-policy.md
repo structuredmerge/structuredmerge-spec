@@ -6,22 +6,23 @@ Define the first explicit JSON array policy contract.
 
 ## Planned Scope
 
-- make the current destination-wins array behavior explicit as a named baseline
+- make the current destination-preferred array behavior explicit as a named baseline
   policy
 - expose array handling separately from object merge semantics
-- keep array handling observable without introducing element-level array merge
-  yet
+- keep array handling observable
 
 ## Shared Behavior
 
-This slice defines one baseline array policy:
+This slice defines one baseline array policy, `destination_preferred_array`:
 
-1. when both template and destination values are arrays, the destination array
-   is preserved as a whole
-2. the template array is not appended to, interleaved with, or element-matched
-   against the destination array
+1. when both template and destination values are arrays, every destination
+   element is kept, in the destination's order
+2. a template element the destination lacks is placed by the recursive walk
+   (`RECURSIVE_MERGE_CONTRACT.md`): it is added beside the elements both sides
+   hold. Where the two arrays share no element and differ in length, the
+   destination's elements stand alone
 3. array policy applies recursively inside enclosing object merges
-4. canonical render remains the comparison surface for merged output
+4. the comparison surface is the destination's own bytes plus what was added
 
 ## Shared Types
 
@@ -30,6 +31,7 @@ This slice defines one baseline array policy:
 
 ## Notes
 
-- This slice names the current behavior rather than changing it.
+- The policy was first named `destination_wins_array` and kept the destination's
+  array whole. The recursive walk replaced that behavior, and the name with it.
 - Future slices may introduce alternative array policies, but this slice keeps
   the baseline explicit.
