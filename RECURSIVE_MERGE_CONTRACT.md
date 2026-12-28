@@ -354,6 +354,8 @@ text with each conflict shown in place as one block.
   whose ours side is otherwise unmerged; its end-of-file placement for an
   absent ours does not apply here.
 - An absent side is two adjacent markers.
+- The caller may choose the marker width (1 to 1024) and the three labels, each
+  one line of text. The defaults are the ones shown.
 - Each marker is on its own line. A side that does not end in a newline gets
   one before the next marker; source bytes are otherwise copied unchanged.
 - The report gives each block's byte range in the review.
@@ -447,5 +449,3 @@ scope or acceptance.
   whitespace-separated words; a profile may need lexical tokens.
 - Move and rename detection across child groups. The existing rename and move
   slices remain an explicit capability and are not changed here.
-- Marker labels and marker width are fixed (`ours`, `base`, `theirs`, seven
-  characters). Caller-chosen labels and widths are not specified.
