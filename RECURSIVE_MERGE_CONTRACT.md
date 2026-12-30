@@ -173,6 +173,10 @@ Pairing and placement without a base:
 - **Unkeyed children that differ**, between two children both sides hold, are
   the same children changed when each side has as many, and are paired in
   order. Otherwise they are the preferred side's run, whole.
+- **An item of a list is known by its value**, wherever it is. A list is an
+  ordered group of values: a YAML sequence, a JSON or TOML array, a Ruby array
+  literal. See "Lists without a base". An item its profile gives a key of its
+  own, such as the name of a workflow step, is a keyed child.
 - **A template-only child follows the paired template sibling before it**,
   once the destination has reached that sibling and every paired template
   sibling before it. A template-only child before the first paired sibling
@@ -206,6 +210,36 @@ template-only child is moved, as little as possible, to sit after every
 destination child of a lower rank and before every one of a higher rank.
 Destination children are never moved. Go ranks the package clause, then
 imports, then every other declaration.
+
+#### Lists without a base
+
+These rules are one contract for every family. The shared fixture is
+`polyglot/ast-merge/two_way_list_items.json`; a family with lists MUST pass
+every case.
+
+1. An item the destination has elsewhere in the list is the same item. It is
+   not added again, and the destination's order is kept. A value written twice
+   pairs by occurrence.
+2. The items both sides hold in the same order divide the list into spots.
+   Where only the template has items in a spot, they are added.
+3. Where both sides have items of their own in one spot, the spot is
+   contested, and the preferred side's items stand. The other side's are not
+   added beside them, whatever their number. When there are as many on each
+   side, they pair in order, so an object in an array is still merged member
+   by member.
+4. A comment between items is not an item and does not contest a spot.
+
+`[1, 2]` into `[1]` is `[1, 2]`. Into `[1, 3]` it is `[1, 3]`. Into `[2, 1]` it
+is `[2, 1]`.
+
+Why a contested item is not added (reviewed 2026-12-30). A missing item
+is easy to see and to add; a wrong one changes what a file says. Kettle-jem's
+templates were compared with 13 of the gems they template. Eleven lists were
+contested, and nine were a gem's chosen licences against the template's default:
+adding the item put `MIT` beside `AGPL-3.0-only` in all nine. In the history of
+14 repositories, 67 edits put a different item where another stood, and no
+later version of any of those lists held both. A change to these rules needs
+evidence that outweighs this, and changes the shared fixture.
 
 ## Definitions that hold in the whole document
 

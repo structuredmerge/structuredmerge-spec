@@ -4,6 +4,7 @@
 
 ### Changed
 
+- The recursive merge contract has one rule for the items a template adds to a list, in every family. A missing item is added unless the destination has one of its own in that spot, and an item the destination has elsewhere is not repeated.
 - Slice 16 names the array policy `destination_preferred_array`. The walk adds template-only elements, which `destination_wins_array` denied.
 
 ### Added
