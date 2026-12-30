@@ -175,8 +175,8 @@ Pairing and placement without a base:
   order. Otherwise they are the preferred side's run, whole.
 - **An item of a list is known by its value**, wherever it is. A list is an
   ordered group of values: a YAML sequence, a JSON or TOML array, a Ruby array
-  literal. See "Lists without a base". An item its profile gives a key of its
-  own, such as the name of a workflow step, is a keyed child.
+  literal. See "Lists without a base". An item with a name of its
+  own, such as a workflow step, is known by that name.
 - **A template-only child follows the paired template sibling before it**,
   once the destination has reached that sibling and every paired template
   sibling before it. A template-only child before the first paired sibling
@@ -227,7 +227,11 @@ every case.
    added beside them, whatever their number. When there are as many on each
    side, they pair in order, so an object in an array is still merged member
    by member.
-4. A comment between items is not an item and does not contest a spot.
+4. Items with a name follow the same rules, with one exception: a preferred
+   template never removes a named item of the destination's. Both stay.
+5. A comment between items is not an item and does not contest a spot.
+6. When one side writes the list on one line and the other on several, the
+   destination's layout stands. The items the template adds take it.
 
 `[1, 2]` into `[1]` is `[1, 2]`. Into `[1, 3]` it is `[1, 3]`. Into `[2, 1]` it
 is `[2, 1]`.
