@@ -12,7 +12,7 @@ Define the first source-language family feature profile for Rust.
 1. the family name is `rust`
 2. supported dialects are exactly `["rust"]`
 3. the baseline supported policy set is:
-   - `destination_wins_array`
+   - `destination_preferred_array`
 
 ### Notes
 

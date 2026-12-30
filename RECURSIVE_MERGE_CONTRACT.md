@@ -181,6 +181,10 @@ Pairing and placement without a base:
   stays its head.
 - **A template-only child that declares a name the destination declares**
   under another identity is not added. The destination's declaration stands.
+  With the template preferred, the template's child replaces the
+  destination's, unless the destination's declares other names too.
+- **A child that only heads a section** (Ruby's `private`) is not added when
+  none of the template's children below it is.
 - **A line is never mixed from two sides.** A line that differs is the
   preferred side's line, whole.
 - **An added child begins its own line.** When the output so far does not end
@@ -202,6 +206,26 @@ template-only child is moved, as little as possible, to sit after every
 destination child of a lower rank and before every one of a higher rank.
 Destination children are never moved. Go ranks the package clause, then
 imports, then every other declaration.
+
+## Definitions that hold in the whole document
+
+A key identifies a child among its siblings. Some definitions hold in the
+whole document: a TOML path (`[a]` with `b = 1` and `a.b = 1` define one
+path), or a name a Go file declares at its top level, alone or in a
+parenthesised block. A profile MAY report what each node defines there: a
+name, and whether the node defines it whole, opens it as a container in one
+way, or only passes through it. Two whole definitions of one name contradict
+each other, and so do a whole definition and any other, and two containers
+opened in different ways.
+
+- Without a base, a template-only child that contradicts a definition the
+  destination makes is not added. From a group whose members can be left out
+  one by one, only the members that do are left out; from any other, all of
+  it is. A group left with no member is not added.
+- With a base, a definition both sides added alike is added once.
+- With a base, two definitions that contradict each other are a conflict.
+
+A merge MUST NOT produce a contradiction neither side has.
 
 ## Layout and comments
 
@@ -330,6 +354,8 @@ text with each conflict shown in place as one block.
   whose ours side is otherwise unmerged; its end-of-file placement for an
   absent ours does not apply here.
 - An absent side is two adjacent markers.
+- The caller may choose the marker width (1 to 1024) and the three labels, each
+  one line of text. The defaults are the ones shown.
 - Each marker is on its own line. A side that does not end in a newline gets
   one before the next marker; source bytes are otherwise copied unchanged.
 - The report gives each block's byte range in the review.
@@ -423,5 +449,3 @@ scope or acceptance.
   whitespace-separated words; a profile may need lexical tokens.
 - Move and rename detection across child groups. The existing rename and move
   slices remain an explicit capability and are not changed here.
-- Marker labels and marker width are fixed (`ours`, `base`, `theirs`, seven
-  characters). Caller-chosen labels and widths are not specified.

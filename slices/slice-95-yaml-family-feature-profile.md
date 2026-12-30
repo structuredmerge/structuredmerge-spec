@@ -12,7 +12,7 @@ Define the baseline feature profile for the YAML merge family.
 
 1. the family name is `yaml`
 2. supported dialects are exactly `["yaml"]`
-3. the baseline sequence policy is `destination_wins_array`
+3. the baseline sequence policy is `destination_preferred_array`
 4. no fallback policy is declared in the baseline profile
 
 ### Notes

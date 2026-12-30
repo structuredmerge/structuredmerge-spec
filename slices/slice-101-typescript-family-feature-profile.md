@@ -11,7 +11,7 @@ Define the baseline feature profile for the TypeScript merge family.
 
 1. the family name is `typescript`
 2. supported dialects are exactly `["typescript"]`
-3. the baseline list policy is `destination_wins_array`
+3. the baseline list policy is `destination_preferred_array`
 4. no fallback policy is declared in the baseline profile
 
 ### Notes

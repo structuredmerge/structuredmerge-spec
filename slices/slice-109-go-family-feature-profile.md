@@ -12,7 +12,7 @@ Define the first source-language family feature profile for Go.
 1. the family name is `go`
 2. supported dialects are exactly `["go"]`
 3. the baseline supported policy set is:
-   - `destination_wins_array`
+   - `destination_preferred_array`
 
 ### Notes
 
