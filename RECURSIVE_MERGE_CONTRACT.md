@@ -233,8 +233,9 @@ every case.
 6. When one side writes the list on one line and the other on several, the
    destination's layout stands. The items the template adds take it.
 
-`[1, 2]` into `[1]` is `[1, 2]`. Into `[1, 3]` it is `[1, 3]`. Into `[2, 1]` it
-is `[2, 1]`.
+With the destination preferred, `[1, 2]` into `[1]` is `[1, 2]`, into `[1, 3]`
+it is `[1, 3]`, and into `[2, 1]` it is `[2, 1]`. With the template preferred,
+only the second differs: it is `[1, 2]`.
 
 Why a contested item is not added (reviewed 2026-12-30). A missing item
 is easy to see and to add; a wrong one changes what a file says. Kettle-jem's
