@@ -138,6 +138,23 @@ For a child that is not in every revision:
   places them.
 - A `policy_ordered` group applies its named policy.
 
+### Ours stands
+
+A caller MAY ask a three-way merge to settle its own conflicts for ours. The
+merge is then always clean:
+
+- Where both sides changed one place differently, ours stands, even when ours
+  deleted what theirs edited.
+- An item of a list that one side removed says nothing about the items beside
+  it: what theirs adds there is added. Where both sides put items of their own
+  in place of one the base held, ours' stand, as in a contested spot of a list
+  without a base.
+
+This is how a template is applied again: the base is the template a file was
+last merged with, ours the file, and theirs the new template. Only what is new
+in the template reaches the file, and applying the same template twice changes
+nothing.
+
 ### Keyed children whose order carries no meaning
 
 When every child of an unordered group is keyed, the group is merged by
@@ -245,6 +262,11 @@ adding the item put `MIT` beside `AGPL-3.0-only` in all nine. In the history of
 14 repositories, 67 edits put a different item where another stood, and no
 later version of any of those lists held both. A change to these rules needs
 evidence that outweighs this, and changes the shared fixture.
+
+A caller MAY leave lists alone in a two-way merge. The items of a list both
+sides hold are then the destination's, and an item both hold is still merged.
+A tool uses this when it does not know which template a file was last merged
+with, and so cannot tell a missing item from one that was removed.
 
 ## Definitions that hold in the whole document
 
