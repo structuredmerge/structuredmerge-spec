@@ -17,10 +17,10 @@ This slice defines one baseline array policy, `destination_preferred_array`:
 
 1. when both template and destination values are arrays, every destination
    element is kept, in the destination's order
-2. a template element the destination lacks is placed by the recursive walk
-   (`RECURSIVE_MERGE_CONTRACT.md`): it is added beside the elements both sides
-   hold. Where the two arrays share no element and differ in length, the
-   destination's elements stand alone
+2. a template element the destination lacks is added where the recursive walk
+   places it, unless the destination has an element of its own in that spot:
+   then the destination's stands. The rules are under "Lists without a base" in
+   `RECURSIVE_MERGE_CONTRACT.md`
 3. array policy applies recursively inside enclosing object merges
 4. the comparison surface is the destination's own bytes plus what was added
 
